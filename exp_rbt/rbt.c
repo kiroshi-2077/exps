@@ -111,7 +111,7 @@ void i_repair(Node* node)
         if(uncle==NULL || uncle->color == BLACK)
         {
                 //此时G肯定是要变色的，先把G颜色变了
-                grandp->color = 1;
+                grandp->color = RED;
                 //是灰色，根据p_pos进行分类
                 if(p_pos)
                 {
@@ -280,7 +280,6 @@ void delete(Node *vroot, int num)
 //RBT批量添加数组
 void addArray(Node* vroot, int *arr, int len)
 {
-        Node *root = vroot->left;
         //逐步添加每一个节点
         for(int i=0; i<len;i++) insert(vroot, arr[i]);
 }
